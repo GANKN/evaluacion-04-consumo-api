@@ -21,15 +21,14 @@ def pedir_opcion(minimo, maximo):
         print(f"Elige una opción entre {minimo} y {maximo}.")
 
 
-def pedir_id(etiqueta="ID del registro"):
+def pedir_id(etiqueta, maximo):
     while True:
-        valor = input(f"{etiqueta}: ").strip()
-        try:
-            if re.fullmatch(r"[0-9]+", valor) and (numero := int(valor)) > 0:
+        valor = input(f"{etiqueta} (1 a {maximo}): ").strip()
+        if valor.isascii() and valor.isdecimal():
+            digitos = valor.lstrip("0")
+            if digitos and len(digitos) <= len(str(maximo)) and (numero := int(digitos)) <= maximo:
                 return numero
-        except ValueError:
-            pass
-        print("Ingresa un número entero mayor que cero.")
+        print(f"Ingresa un número entero entre 1 y {maximo}.")
 
 
 def pedir_correo():

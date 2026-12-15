@@ -1,6 +1,4 @@
-from negocio import users
-from presentacion.entradas import pedir_coordenada, pedir_correo, pedir_texto
-from presentacion.submenu import ejecutar_submenu
+from presentación.entradas import pedir_coordenada, pedir_correo, pedir_texto
 
 
 def pedir_datos():
@@ -37,7 +35,3 @@ def pedir_datos():
         "address": direccion,
         "company": empresa,
     }
-
-
-def mostrar_menu():
-    ejecutar_submenu("users", "user", users, pedir_datos)

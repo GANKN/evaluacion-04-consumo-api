@@ -4,9 +4,10 @@ Aplicación de consola en Python para consultar y operar los seis recursos de [J
 
 ## Ejecución
 
-Requiere Python 3.8 o posterior y conexión a internet para consultar la API. Usa la biblioteca estándar de Python.
+Requiere Python 3.10 o posterior y conexión a internet. Desde la raíz del proyecto, instala las dependencias e inicia el menú.
 
 ```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
@@ -27,7 +28,7 @@ Para probar la consulta individual puedes ingresar el ID `1` en cualquiera de lo
 
 ## Organización
 
-- `auxiliares/urls.py` define la URL base y los endpoints.
-- `negocio/` contiene un módulo por recurso y el cliente HTTP compartido.
-- `presentacion/` contiene los submenús, los formularios de consola y la validación de entradas.
-- `main.py` conecta los seis submenús.
+- `auxiliares/urls.py` define la URL base, los endpoints y el rango de IDs de cada recurso. `auxiliares/menus.py` contiene las opciones del menú principal.
+- `negocio/negocio_*.py` contiene cinco funciones por recurso. `negocio/cliente_http.py` envía las solicitudes con `requests` y comprueba las respuestas 2xx.
+- `presentación/menu_api.py` conecta el menú principal con los seis submenús. Los módulos `presentacion_*.py` recogen los datos de cada recurso y `submenu.py` muestra los resultados con `prettytable`.
+- `main.py` inicia la aplicación.
